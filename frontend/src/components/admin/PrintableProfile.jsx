@@ -1,4 +1,5 @@
 import { QRCodeSVG } from "qrcode.react";
+import logo from "../../assets/images/logo.png";
 import "../../assets/css/admin/printableProfile.css";
 
 function PrintableProfile({ profile }) {
@@ -6,9 +7,7 @@ function PrintableProfile({ profile }) {
         return null;
     }
 
-    // const qrUrl = `https://example.com/profile/${profile.profileId}`;
-
-const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
+    const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
     const formatDate = (date) => {
         if (!date) {
@@ -47,18 +46,14 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
     return (
         <div className="print-profile-wrapper">
             <div className="print-profile">
-
-                {/* =========================================
-                    PAGE 1 - PROFILE HEADER
-                ========================================= */}
-
                 <div className="print-page">
 
                     <header className="print-header">
-                        <div>
-                            <h1>Anbinai Matrimony</h1>
-                            <p>Matrimonial Profile</p>
-                        </div>
+                        <img
+                            src={logo}
+                            alt="Anbinai Matrimony"
+                            className="print-logo"
+                        />
 
                         <div className="print-profile-id">
                             {displayValue(profile.profileId)}
@@ -98,6 +93,11 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
                                 </span>
 
                                 <span>
+                                    <strong>Date of Birth:</strong>{" "}
+                                    {formatDate(profile.dateOfBirth)}
+                                </span>
+
+                                <span>
                                     <strong>Status:</strong>{" "}
                                     {displayValue(profile.status)}
                                 </span>
@@ -113,37 +113,16 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
                                 marginSize={4}
                             />
 
-                            <span>
-                                Scan QR
-                            </span>
+                            <span>Scan QR</span>
                         </div>
 
                     </div>
-
-                    {/* =========================================
-                        BASIC INFORMATION
-                    ========================================= */}
 
                     <PrintSection title="Basic Information">
 
                         <PrintItem
                             label="Full Name"
                             value={profile.fullName}
-                        />
-
-                        <PrintItem
-                            label="Gender"
-                            value={profile.gender}
-                        />
-
-                        <PrintItem
-                            label="Date of Birth"
-                            value={formatDate(profile.dateOfBirth)}
-                        />
-
-                        <PrintItem
-                            label="Age"
-                            value={profile.age}
                         />
 
                         <PrintItem
@@ -158,11 +137,7 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
                     </PrintSection>
 
-                    {/* =========================================
-                        PERSONAL INFORMATION
-                    ========================================= */}
-
-                    <PrintSection title="Personal Information">
+                    <PrintSection title="Personal Information" columns={3}>
 
                         <PrintItem
                             label="Height"
@@ -201,11 +176,7 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
                     </PrintSection>
 
-                    {/* =========================================
-                        LOCATION INFORMATION
-                    ========================================= */}
-
-                    <PrintSection title="Location Information">
+                    <PrintSection title="Location Information" columns={3}>
 
                         <PrintItem
                             label="Country"
@@ -229,10 +200,6 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
                         />
 
                     </PrintSection>
-
-                    {/* =========================================
-                        EDUCATION & CAREER
-                    ========================================= */}
 
                     <PrintSection title="Education & Career">
 
@@ -258,19 +225,7 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
                     </PrintSection>
 
-                </div>
-
-                {/* =========================================
-                    PAGE 2
-                ========================================= */}
-
-                <div className="print-page print-page-break">
-
-                    {/* =========================================
-                        FAMILY INFORMATION
-                    ========================================= */}
-
-                    <PrintSection title="Family Information">
+                    <PrintSection title="Family Information" columns={3}>
 
                         <PrintItem
                             label="Father's Name"
@@ -348,92 +303,34 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
                     </PrintSection>
 
-                    {/* =========================================
-                        LIFESTYLE
-                    ========================================= */}
-
-                    {/* <PrintSection title="Lifestyle">
-
-                        <PrintItem
-                            label="Eating Habit"
-                            value={profile.eatingHabit}
-                        />
-
-                        <PrintItem
-                            label="Smoking"
-                            value={profile.smokingHabit}
-                        />
-
-                        <PrintItem
-                            label="Drinking"
-                            value={profile.drinkingHabit}
-                        />
-
-                    </PrintSection> */}
-
-                    {/* =========================================
-                        ABOUT ME
-                    ========================================= */}
-
-                    {/* <PrintSection title="About Me">
-
-                        <div className="print-full-text">
-                            {displayValue(profile.aboutMe)}
-                        </div>
-
-                    </PrintSection> */}
-
-                    {/* =========================================
-                        PARTNER EXPECTATIONS
-                    ========================================= */}
-
-                    <PrintSection title="Partner Expectations">
+                    <PrintSection title="Partner Expectations" columns={3}>
 
                         <PrintItem
                             label="Preferred Age"
-                            value={
-                                profile.partnerExpectations
-                                    ?.preferredAge
-                            }
+                            value={profile.partnerExpectations?.preferredAge}
                         />
 
                         <PrintItem
                             label="Preferred Education"
-                            value={
-                                profile.partnerExpectations
-                                    ?.preferredEducation
-                            }
+                            value={profile.partnerExpectations?.preferredEducation}
                         />
 
                         <PrintItem
                             label="Preferred Location"
-                            value={
-                                profile.partnerExpectations
-                                    ?.preferredLocation
-                            }
+                            value={profile.partnerExpectations?.preferredLocation}
                         />
 
                         <PrintItem
                             label="Preferred Religion"
-                            value={
-                                profile.partnerExpectations
-                                    ?.preferredReligion
-                            }
+                            value={profile.partnerExpectations?.preferredReligion}
                         />
 
                         <PrintItem
                             label="Preferred Caste"
-                            value={
-                                profile.partnerExpectations
-                                    ?.preferredCaste
-                            }
+                            value={profile.partnerExpectations?.preferredCaste}
                         />
 
                     </PrintSection>
-
-                    {/* =========================================
-                        PHOTOS
-                    ========================================= */}
 
                     <PrintSection title="Photos">
 
@@ -466,53 +363,35 @@ const qrUrl = `${import.meta.env.VITE_FRONTEND_URL}/profiles/${profile._id}`;
 
                     </PrintSection>
 
-                    {/* =========================================
-                        HOROSCOPE
-                    ========================================= */}
-
                     {profile.horoscopeImage && (
                         <PrintSection title="Horoscope">
-
                             <div className="print-horoscope">
-
                                 <img
                                     src={profile.horoscopeImage}
                                     alt="Horoscope"
                                 />
-
                             </div>
-
                         </PrintSection>
                     )}
 
-                    {/* =========================================
-                        FOOTER
-                    ========================================= */}
-
                     <footer className="print-footer">
-
-                        <div>
-                            Anbinai Matrimony
-                        </div>
+                        <div>Anbinai Matrimony</div>
 
                         <div>
                             Profile ID:{" "}
                             {displayValue(profile.profileId)}
                         </div>
-
                     </footer>
 
                 </div>
-
             </div>
         </div>
     );
 }
 
-function PrintSection({ title, children }) {
+function PrintSection({ title, children, columns = 2 }) {
     return (
-        <section className="print-section">
-
+        <section className={`print-section print-columns-${columns}`}>
             <div className="print-section-title">
                 {title}
             </div>
@@ -520,16 +399,11 @@ function PrintSection({ title, children }) {
             <div className="print-section-content">
                 {children}
             </div>
-
         </section>
     );
 }
 
-function PrintItem({
-    label,
-    value,
-    fullWidth = false
-}) {
+function PrintItem({ label, value, fullWidth = false }) {
     return (
         <div
             className={`print-item ${
